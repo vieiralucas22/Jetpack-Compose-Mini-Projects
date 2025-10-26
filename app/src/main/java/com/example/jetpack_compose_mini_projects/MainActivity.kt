@@ -20,10 +20,10 @@ import com.example.jetpack_compose_mini_projects.ui.theme.JetpackComposeMiniProj
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val viewModel = ViewModelProvider.create(this)[ToDoViewModel::class.java]
         enableEdgeToEdge()
         setContent {
-            val viewModel = ViewModelProvider(this)[StateTestViewModel::class.java]
-            StateTestScreen(viewModel)
+            ToDoLisPage(viewModel)
         }
     }
 }
